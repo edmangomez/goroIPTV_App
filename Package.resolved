@@ -1,0 +1,15 @@
+{
+  "originHash" : "fd21a88cbfb7e0c00db77dc986fd7d4356edcd31e3d298d3870327a061a3a2dc",
+  "pins" : [
+    {
+      "identity" : "mobilevlckit-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/showbie/MobileVLCKit-SPM.git",
+      "state" : {
+        "revision" : "e4ea102e1df41881f24075edf54915e9d5fb8b7a",
+        "version" : "3.7.3"
+      }
+    }
+  ],
+  "version" : 3
+}

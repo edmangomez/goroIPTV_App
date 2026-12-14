@@ -1,0 +1,10 @@
+.build/
+xtool/
+.bsp/
+.swiftpm/
+recursos/
+.DS_Store
+*.xcuserstate
+*.p12
+*.mobileprovision
+*.ipa
