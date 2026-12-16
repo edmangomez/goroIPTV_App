@@ -79,6 +79,8 @@ struct HomeView: View {
 
     private var headerBar: some View {
         HStack(spacing: 12) {
+            IPadSidebarToggleButton()
+
             Text(appState.t(.tabHome))
                 .font(.largeTitle.bold())
                 .foregroundStyle(.white)

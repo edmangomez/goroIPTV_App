@@ -69,30 +69,44 @@ struct CategorySidebarPanel: View {
     let categories: [XtreamCategory]
     let countsByCategoryId: [String: Int]
     var onSelect: (() -> Void)? = nil
+    var onClose: (() -> Void)? = nil
 
     @State private var filterText = ""
 
     var body: some View {
         VStack(spacing: 12) {
             HStack(spacing: 8) {
-                Image(systemName: "line.3.horizontal.decrease")
-                    .foregroundStyle(Theme.textSecondary)
-                TextField(appState.t(.filterCategories), text: $filterText)
-                    .foregroundStyle(.white)
-                    .autocorrectionDisabled()
-                if !filterText.isEmpty {
-                    Button {
-                        filterText = ""
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
+                HStack(spacing: 8) {
+                    Image(systemName: "line.3.horizontal.decrease")
+                        .foregroundStyle(Theme.textSecondary)
+                    TextField(appState.t(.filterCategories), text: $filterText)
+                        .foregroundStyle(.white)
+                        .autocorrectionDisabled()
+                    if !filterText.isEmpty {
+                        Button {
+                            filterText = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(Theme.textSecondary)
+                        }
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(Theme.surfaceElevated)
+                .clipShape(Capsule())
+
+                if let onClose {
+                    Button(action: onClose) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Theme.textSecondary)
+                            .frame(width: 32, height: 32)
+                            .background(Theme.surfaceElevated)
+                            .clipShape(Circle())
                     }
                 }
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
-            .background(Theme.surfaceElevated)
-            .clipShape(Capsule())
             .padding(.horizontal, 14)
             .padding(.top, 12)
 

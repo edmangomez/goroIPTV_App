@@ -17,3 +17,11 @@ Universal iOS and iPadOS Xtream Codes IPTV player built with SwiftUI, MobileVLCK
 xtool dev build
 xtool dev run
 ```
+
+## Documentation & Store Publishing
+
+- [Publishing Guide (App Store, Google Play & Fire TV)](docs/PUBLISHING_GUIDE.md)
+- [Privacy Policy (ES / EN)](docs/PRIVACY_POLICY.md)
+- [Terms of Use & Legal Disclaimer (ES / EN)](docs/TERMS_AND_DISCLAIMER.md)
+- [Store Listing Metadata & App Review Notes](docs/STORE_LISTING_AND_REVIEW_NOTES.md)
+- [Android APK / AAB Architecture (Mobile, Tablet, Google TV & Fire TV)](docs/ANDROID_APK_ARCHITECTURE.md)

@@ -14,7 +14,7 @@ enum AppLanguage: String, Codable, CaseIterable, Sendable {
 
 enum L10nKey: Sendable {
     // Tabs
-    case tabHome, tabMovies, tabSeries, tabLiveTV, tabMe
+    case tabHome, tabMovies, tabSeries, tabLiveTV, tabMe, menuButton
 
     // Onboarding
     case welcomeSubtitle
@@ -246,6 +246,7 @@ enum L10n {
         case .tabSeries: "Series"
         case .tabLiveTV: "TV en Vivo"
         case .tabMe: "Yo"
+        case .menuButton: "Menú"
         case .welcomeSubtitle: "Tu reproductor IPTV privado para iPhone y iPad"
         case .createLocalProfile: "Crea tu perfil local"
         case .profileName: "NOMBRE DEL PERFIL"
@@ -456,6 +457,7 @@ enum L10n {
         case .tabSeries: "TV Shows"
         case .tabLiveTV: "Live TV"
         case .tabMe: "Me"
+        case .menuButton: "Menu"
         case .welcomeSubtitle: "Your private IPTV player for iPhone & iPad"
         case .createLocalProfile: "Create local profile"
         case .profileName: "PROFILE NAME"

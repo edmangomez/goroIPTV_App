@@ -87,6 +87,8 @@ struct SettingsView: View {
 
     private var headerSection: some View {
         HStack(spacing: 14) {
+            IPadSidebarToggleButton()
+
             Text(appState.activeProfile.initial)
                 .font(.title2.bold())
                 .foregroundStyle(.black)

@@ -9,7 +9,7 @@ struct SeriesView: View {
     @State private var selection: CategoryFilterSelection = .all
     @State private var sortOption: MediaSortOption = .newest
     @State private var showDrawer = false
-    @State private var showIPadSidebar = true
+    @State private var showIPadSidebar = false
     @State private var displayLimit = 120
 
     @State private var cachedFilteredSeries: [SeriesItem] = []
@@ -41,7 +41,12 @@ struct SeriesView: View {
                             includeRecentlyWatched: true,
                             includeCatchUp: false,
                             categories: appState.visibleSeriesCategories.deduplicatedById(),
-                            countsByCategoryId: cachedCategoryCounts
+                            countsByCategoryId: cachedCategoryCounts,
+                            onClose: {
+                                withAnimation(.easeOut(duration: 0.22)) {
+                                    showIPadSidebar = false
+                                }
+                            }
                         )
                         .frame(width: 260)
                     }
@@ -148,6 +153,8 @@ struct SeriesView: View {
     private var topControls: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
+                IPadSidebarToggleButton()
+
                 CollapsibleSearchBar(
                     placeholder: appState.t(.searchSeries),
                     text: $searchText,

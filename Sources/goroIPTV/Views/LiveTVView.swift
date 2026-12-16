@@ -10,7 +10,7 @@ struct LiveTVView: View {
     @State private var sortAlphabetical = false
     @State private var hideBroken = false
     @State private var showDrawer = false
-    @State private var showIPadSidebar = true
+    @State private var showIPadSidebar = false
     @State private var epgChannel: LiveStream?
     @State private var displayLimit = 120
 
@@ -43,7 +43,12 @@ struct LiveTVView: View {
                             includeRecentlyWatched: true,
                             includeCatchUp: true,
                             categories: appState.visibleLiveCategories.deduplicatedById(),
-                            countsByCategoryId: cachedCategoryCounts
+                            countsByCategoryId: cachedCategoryCounts,
+                            onClose: {
+                                withAnimation(.easeOut(duration: 0.22)) {
+                                    showIPadSidebar = false
+                                }
+                            }
                         )
                         .frame(width: 260)
                     }
@@ -158,6 +163,8 @@ struct LiveTVView: View {
     private var topControls: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
+                IPadSidebarToggleButton()
+
                 CollapsibleSearchBar(
                     placeholder: appState.t(.searchChannels),
                     text: $searchText,

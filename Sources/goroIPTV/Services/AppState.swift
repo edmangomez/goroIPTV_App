@@ -114,6 +114,7 @@ final class AppState {
     var activePlayback: PlaybackItem?
     var activeLiveChannelQueue: [LiveStream] = []
     var activeLiveCategoryTitle: String = ""
+    var isIPadSidebarVisible: Bool = true
 
     private let api = XtreamAPIClient.shared
     private let store = PersistenceStore.shared
